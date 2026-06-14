@@ -1,0 +1,72 @@
+﻿<Window x:Class="Transfermarkt.Hraci"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Transfermarkt"
+        mc:Ignorable="d"
+        Title="MainWindow"
+        Height="760" Width="1280" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!--Levý panel-->
+        <Border CornerRadius="10 0 0 10" MouseDown="Border_MouseDown">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                    <GradientStop Color="#1A3151" Offset="0"></GradientStop>
+                    <GradientStop Color="#FF0C1E36" Offset="1"></GradientStop>
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 35 0 0">
+                    <Border CornerRadius="10" Width="120" Height="40">
+                        <Image Source="/Transfermarkt_logo.png" Margin="0,20,0,-20"></Image>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+
+        </Border>
+        <Border CornerRadius="0 10 10 0" MouseDown="Border_MouseDown" Grid.ColumnSpan="2" Margin="249,0,1,0" Height="767">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="1,0" EndPoint="0,1">
+                    <GradientStop Color="#FF1D3454" Offset="0"></GradientStop>
+                    <GradientStop Color="#FF09172B" Offset="1"></GradientStop>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Button x:Name="Close" Content="X" Width="35" Click="Close_Click" Margin="985,10,0,0" VerticalAlignment="Top"/>
+        </Border>
+        <StackPanel Orientation="Horizontal" Margin="39,44,68,628" Grid.Column="1" MouseDown="Border_MouseDown">
+            <TextBlock VerticalAlignment="Center" x:Name="Nadpis" Foreground="White" FontFamily="Oswald" FontSize="30" FontWeight="Bold"><Run Language="cs-cz" Text="Hráči"/></TextBlock>
+        </StackPanel>
+        <ui:TextBox VerticalAlignment="Top" HorizontalAlignment="Center" Grid.Column="1" TextWrapping="Wrap" Text="Vyhledávání hráče" Width="306" TextChanged="TextBox_TextChanged" Height="37" Margin="0,180,0,0" Panel.ZIndex="2"></ui:TextBox>
+        <ui:Button Background="#FF2D6BC6" Content="➕ Přidat hráče" VerticalAlignment="Top" Grid.Column="1" Width="230" Height="37" Margin="684,180,0,0" Panel.ZIndex="2" Click="PridatHrace"/>
+        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="0 200 0 0">
+            <Button Name="Dashboard" Content="Dashboard" HorizontalAlignment="Center" Margin="0,0,0,0" VerticalAlignment="Top" Width="250" Click="Dashboard_Click"/>
+            <Button Name="Hráči" Content="Hráči" HorizontalAlignment="Center" Margin="0,20,0,0" VerticalAlignment="Top" Width="250" Click="Hráči_Click"/>
+            <Button Name="Kluby" Content="Kluby" HorizontalAlignment="Center" Margin="0,20,0,0" VerticalAlignment="Top" Width="250" Click="Týmy_Click"/>
+            <Button Name="Přestupy" Content="Přestupy" HorizontalAlignment="Center" Margin="0,20,0,0" VerticalAlignment="Top" Width="250" Click="Prestupy_Click"/>
+        </StackPanel>
+        <TextBlock x:Name="Nadpis2" Foreground="White" FontFamily="Oswald" FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="-670,180,0,0" Grid.Column="1"><Run Language="cs-cz" Text="Seznam hráčů"/></TextBlock>
+        <TextBlock Foreground="White" FontFamily="Oswald" FontSize="14"  FontWeight="Light" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="135,237,0,0" Grid.Column="1" Panel.ZIndex="2"><Run Language="cs-cz" Text="Jméno"/></TextBlock>
+        <ScrollViewer Grid.Column="1" VerticalAlignment="Top" MouseDown="Border_MouseDown" MaxHeight="2000" Height="1000" Width="900" HorizontalAlignment="Center" Margin="111,180,111,0">
+            <StackPanel>    
+                <StackPanel Name="PlayersPanel" Margin="0,80,0,0" Orientation="Vertical">
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+        <ScrollViewer Grid.Column="1" VerticalAlignment="Top" MouseDown="Border_MouseDown" MaxHeight="2000" Height="1000" Width="900" HorizontalAlignment="Center" Margin="111,180,111,0"/>
+        <TextBlock Foreground="White" FontFamily="Oswald" FontSize="14"  FontWeight="Light" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="335,237,0,0" Grid.Column="1" Panel.ZIndex="2"><Run Language="cs-cz" Text="Věk"/></TextBlock>
+        <TextBlock Foreground="White" FontFamily="Oswald" FontSize="14"  FontWeight="Light" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="405,237,0,0" Grid.Column="1" Panel.ZIndex="2"><Run Language="cs-cz" Text="Národnost"/></TextBlock>
+        <TextBlock Foreground="White" FontFamily="Oswald" FontSize="14"  FontWeight="Light" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="537,237,0,0" Grid.Column="1" Panel.ZIndex="2"><Run Language="cs-cz" Text="Klub"/></TextBlock>
+        <TextBlock Foreground="White" FontFamily="Oswald" FontSize="14"  FontWeight="Light" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="618,238,0,0" Grid.Column="1" Panel.ZIndex="2"><Run Language="cs-cz" Text="Pozice"/></TextBlock>
+        <TextBlock Foreground="White" FontFamily="Oswald" FontSize="14"  FontWeight="Light" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="715,238,0,0" Grid.Column="1" Panel.ZIndex="2"><Run Language="cs-cz" Text="Číslo"/></TextBlock>
+        <TextBlock Foreground="White" FontFamily="Oswald" FontSize="14"  FontWeight="Light" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="821,238,0,0" Grid.Column="1" Panel.ZIndex="2"><Run Language="cs-cz" Text="Tržní hodnota"/></TextBlock>
+    </Grid>
+</Window>

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35219.272
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Transfermarkt", "Transfermarkt\Transfermarkt.csproj", "{3607EA5A-9ECC-42E9-820F-6BC688998BDF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3607EA5A-9ECC-42E9-820F-6BC688998BDF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3607EA5A-9ECC-42E9-820F-6BC688998BDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3607EA5A-9ECC-42E9-820F-6BC688998BDF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3607EA5A-9ECC-42E9-820F-6BC688998BDF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B18A9F37-3A1B-4302-BCA9-FD0CEB2F7D1B}
+	EndGlobalSection
+EndGlobal

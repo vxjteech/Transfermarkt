@@ -1,0 +1,122 @@
+﻿<Window x:Class="Transfermarkt.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Transfermarkt"
+        mc:Ignorable="d"
+        Title="MainWindow"
+        Height="760" Width="1280" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!--Levý panel-->
+        <Border CornerRadius="10 0 0 10" MouseDown="Border_MouseDown">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                    <GradientStop Color="#1A3151" Offset="0"></GradientStop>
+                    <GradientStop Color="#FF0C1E36" Offset="1"></GradientStop>
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 35 0 0">
+                    <Border CornerRadius="10" Width="120" Height="40">
+                        <Image Source="/Transfermarkt_logo.png" Margin="0,20,0,-20"></Image>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+
+        </Border>
+
+        <Border CornerRadius="0 10 10 0" MouseDown="Border_MouseDown" Grid.ColumnSpan="2" Margin="249,0,1,0" Height="767">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="1,0" EndPoint="0,1">
+                    <GradientStop Color="#FF1D3454" Offset="0"></GradientStop>
+                    <GradientStop Color="#FF09172B" Offset="1"></GradientStop>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Button x:Name="Close" Content="X" Width="35" Click="Close_Click" Margin="985,10,0,0" VerticalAlignment="Top"/>
+        </Border>
+        <StackPanel Orientation="Horizontal" Margin="39,44,68,628" Grid.Column="1" MouseDown="Border_MouseDown">
+            <TextBlock VerticalAlignment="Center" Name="Nadpis" Text="Dashboard" Foreground="White" FontFamily="Oswald" FontSize="30" FontWeight="Bold"/>
+            <TextBox VerticalAlignment="Center" HorizontalAlignment="Center" TextWrapping="Wrap" Text="Vyhledávání hráče" Width="307" TextChanged="TextBox_TextChanged" Height="37" Margin="300,0,0,0"/>
+        </StackPanel>
+        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="0 200 0 0">
+            <Button Name="Dashboard" Content="Dashboard" HorizontalAlignment="Center" Margin="0,0,0,0" VerticalAlignment="Top" Width="250" />
+            <Button Name="Hráči" Content="Hráči" HorizontalAlignment="Center" Margin="0,20,0,0" VerticalAlignment="Top" Width="250" Click="Hráči_Click"/>
+            <Button Name="Kluby" Content="Kluby" HorizontalAlignment="Center" Margin="0,20,0,0" VerticalAlignment="Top" Width="250" Click="Týmy_Click"/>
+            <Button Name="Přestupy" Content="Přestupy" HorizontalAlignment="Center" Margin="0,20,0,0" VerticalAlignment="Top" Width="250" Click="Prestupy_Click"/>
+        </StackPanel>
+        <TextBlock x:Name="Nadpis2" Foreground="White" FontFamily="Oswald" FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,180,0,0" Grid.Column="1"><Run Language="cs-cz" Text="Nejnovější přestupy"/></TextBlock>
+        <StackPanel Orientation="Horizontal" Grid.Column="1" VerticalAlignment="Top" MouseDown="Border_MouseDown" Height="338" Margin="111,180,111,0">
+            <StackPanel Margin="0,40,0,0" Orientation="Horizontal">
+                <Grid>
+                    <Border Width="250" Height="200" Background="#FF223651" CornerRadius="12" Margin="10" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <Label Name="PlayerName" Content="Name" Margin="31,71,82,198" FontSize="20"/>
+                    <Image Name="TeamLeft" Source="logos/juventus.png" Width="70" Height="70" Margin="36,159,164,69"></Image>
+                    <Image Name="TeamJoined" Source="logos/juventus.png" Width="70" Height="70" Margin="164,159,36,69"/>
+                    <Label Content=">" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,165,0,0"/>
+                    <Label Name="PlayerSurname" Content="Surname" Margin="31,97,66,168" FontSize="20" FontWeight="Bold"/>
+                    <Label Name="Date" Content="2018-07-10" Margin="0,79,36,0" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                    <Label Name="TransferFee" Content="€117.00m" Margin="0,103,36,0" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Top" FontWeight="Bold" RenderTransformOrigin="0.5,0.5"/>
+                </Grid>
+            </StackPanel>
+            <StackPanel Margin="0,40,0,0" Orientation="Horizontal">
+                <Grid>
+                    <Border Width="250" Height="200" Background="#FF223651" CornerRadius="12" Margin="10" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <Label Name="SecondPlayerName" Content="Name" Margin="31,71,82,198" FontSize="20"/>
+                    <Image Name="SecondTeamLeft" Source="logos/juventus.png" Width="70" Height="70" Margin="36,159,164,69"></Image>
+                    <Image Name="SecondTeamJoined" Source="logos/juventus.png" Width="70" Height="70" Margin="164,159,36,69"/>
+                    <Label Content=">" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,165,0,0"/>
+                    <Label Name="SecondPlayerSurname" Content="Surname" Margin="31,97,66,168" FontSize="20" FontWeight="Bold"/>
+                    <Label Name="SecondDate" Content="2018-07-10" Margin="0,79,36,0" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                    <Label Name="SecondTransferFee" Content="€117.00m" Margin="0,103,36,0" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Top" FontWeight="Bold" RenderTransformOrigin="0.5,0.5"/>
+                </Grid>
+            </StackPanel>
+            <StackPanel Margin="0,40,0,0" Orientation="Horizontal">
+                <Grid>
+                    <Border Width="250" Height="200" Background="#FF223651" CornerRadius="12" Margin="10" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <Label Name="ThirdPlayerName" Content="Name" Margin="31,71,82,198" FontSize="20"/>
+                    <Image Name="ThirdTeamLeft" Source="logos/juventus.png" Width="70" Height="70" Margin="36,159,164,69"></Image>
+                    <Image Name="ThirdTeamJoined" Source="logos/juventus.png" Width="70" Height="70" Margin="164,159,36,69"/>
+                    <Label Content=">" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,165,0,0"/>
+                    <Label Name="ThirdPlayerNamePlayerSurname" Content="Surname" Margin="31,97,66,168" FontSize="20" FontWeight="Bold"/>
+                    <Label Name="ThirdPlayerNameDate" Content="2018-07-10" Margin="0,79,36,0" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                    <Label Name="ThirdPlayerNameTransferFee" Content="€117.00m" Margin="0,103,36,0" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Top" FontWeight="Bold" RenderTransformOrigin="0.5,0.5"/>
+                </Grid>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Bottom" MouseDown="Border_MouseDown" Height="338" Margin="0,300,0,0">
+                <StackPanel Margin="0,40,0,0" Orientation="Horizontal">
+                    <Grid>
+                        <Border Width="250" Height="200" Background="#FFFFFF" CornerRadius="12" Margin="10" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Grid>
+                </StackPanel>
+
+                <!--<Label Name="PlayerName" Content="Name" Margin="0" FontSize="20"/>
+            <Image Name="TeamLeft" Source="TeamLoga/juventus.png" Width="70" Height="70" Margin="31,126,169,36"></Image>
+            <Image Name="TeamJoined" Source="TeamLoga/juventus.png" Width="70" Height="70" Margin="169,126,31,36"/>
+            <Label Content=">" Margin="0,143,0,52" FontSize="25" HorizontalAlignment="Center"/>
+            <Label Name="PlayerSurname" Content="Surname" Margin="31,59,31,139" FontSize="20" FontWeight="Bold"/>
+            <Label Name="Date" Content="2018-07-10" Margin="173,41,0,0" FontSize="13" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Label Name="TransferFee" Content="€117.00m" Margin="173,59,0,0" FontSize="13" HorizontalAlignment="Left" VerticalAlignment="Top" FontWeight="Bold"/>
+            -->
+            </StackPanel>
+        </StackPanel>
+        <TextBlock x:Name="Nadpis2_Kopírovat" Foreground="White" FontFamily="Oswald" FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,530,0,0" Grid.Column="1"><Run Language="cs-cz" Text="Statistiky"/></TextBlock>
+        <StackPanel Margin="115,599,115,61" Height="100" Orientation="Horizontal" Grid.Column="1" Width="800">
+            <Border CornerRadius="12" Width="800" Background="#FF223651"/>
+        </StackPanel>
+        <TextBlock x:Name="PocetHracu" Foreground="White" FontFamily="Oswald" FontSize="25" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="141,612,0,0" Grid.Column="1"><Run Language="cs-cz" Text="Počet hráčů v databázi:"/></TextBlock>
+        <TextBlock x:Name="PocetTymu" Foreground="White" FontFamily="Oswald" FontSize="25" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="141,648,0,0" Grid.Column="1"><Run Language="cs-cz" Text="Počet klubů v databázi:"/></TextBlock>
+        <TextBlock x:Name="CisloPocetHracu" FontWeight="Light" Foreground="White" FontFamily="Oswald" FontSize="25" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="361,612,0,0" Grid.Column="1"><Run Language="cs-cz" Text="0"/></TextBlock>
+        <TextBlock x:Name="CisloPocetTymu" FontWeight="Light" Foreground="White" FontFamily="Oswald" FontSize="25" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="361,648,0,0" Grid.Column="1"><Run Language="cs-cz" Text="0"/></TextBlock>
+        <TextBlock x:Name="PocetPrestupu" Foreground="White" FontFamily="Oswald" FontSize="25" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="418,612,0,0" Grid.Column="1"><Run Language="cs-cz" Text="Počet přestupů v databázi:"/></TextBlock>
+        <TextBlock x:Name="CisloPocetPrestupu" FontWeight="Light" Foreground="White" FontFamily="Oswald" FontSize="25" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="667,612,0,0" Grid.Column="1"><Run Language="cs-cz" Text="0"/></TextBlock>
+    </Grid>
+</Window>
